@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospitecnica - Calculador de Precios de venta</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('hospi1.jpeg') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .overlay {
+      background-color: rgba(240, 248, 255, 0.90);
+      margin: 30px auto;
+      padding: 30px 40px;
+      max-width: 1000px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin: 0;
+    }
+
+    h1 {
+      color: #1565c0;
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #2e7d32;
+      margin-bottom: 30px;
+      font-size: 24px;
+    }
+
+    fieldset {
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      padding: 20px;
+      background: #f8f9fa;
+    }
+
+    legend {
+      font-weight: bold;
+      color: #333;
+      padding: 0 15px;
+      font-size: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+      gap: 15px;
+    }
+
+    .form-group label {
+      flex: 1 1 200px;
+      margin-bottom: 5px;
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group select {
+      flex: 2 1 300px;
+      padding: 12px;
+      border: 2px solid #64b5f6;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #1565c0;
+      color: white;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    button:hover {
+      background: #0d47a1;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+    }
+
+    /* Estilos específicos para Hospitecnica */
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e3f2fd;
+    }
+    
+    .tagline {
+      color: #ff8f00;
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    th, td {
+      border: 1px solid #5c6bc0;
+      padding: 14px;
+      text-align: center;
+    }
+    
+    th {
+      background: #c5e1a5;
+      font-weight: bold;
+      color: #1b5e20;
+    }
+    
+    input, select, button {
+      padding: 12px;
+      margin: 8px 0;
+      border: 2px solid #42a5f5;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      border-color: #ff5252;
+      box-shadow: 0 0 8px rgba(255, 82, 82, 0.5);
+    }
+    
+    .result {
+      font-weight: bold;
+      margin: 20px 0;
+      padding: 25px;
+      background: #e8f5e9;
+      border-radius: 10px;
+      border-left: 6px solid #558b2f;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .flex {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    
+    .flex-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    
+    .card {
+      background: #e3f2fd;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      border-left: 6px solid #1565c0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .card-title {
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #0d47a1;
+      font-size: 1.2em;
+    }
+    
+    .delete-btn {
+      background: #e53935;
+      padding: 8px 16px;
+    }
+    
+    .delete-btn:hover {
+      background: #c62828;
+    }
+    
+    .section {
+      margin-bottom: 40px;
+    }
+    
+    .cost-breakdown {
+      width: 100%;
+      margin: 20px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .cost-breakdown td {
+      text-align: left;
+      padding: 12px 20px;
+    }
+    
+    .cost-breakdown tr:nth-child(even) {
+      background: #f5f5f5;
+    }
+    
+    .cost-breakdown .total-row {
+      font-weight: bold;
+      background: #e8f5e9;
+    }
+    
+    .moneda {
+      font-weight: normal;
+      color: #666;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.5);
+    }
+    
+    .modal-content {
+      background-color: #fefefe;
+      margin: 5% auto;
+      padding: 30px;
+      border: 1px solid #888;
+      width: 80%;
+      max-width: 800px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 32px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    
+    .close:hover {
+      color: black;
+    }
+    
+    .export-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+      justify-content: center;
+    }
+    
+    .hospitecnica-btn {
+      background: #ff8f00;
+    }
+    
+    .hospitecnica-btn:hover {
+      background: #ef6c00;
+    }
+    
+    .info-box {
+      background: #e3f2fd;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+      font-size: 1em;
+      border-left: 6px solid #1565c0;
+    }
+    
+    .descripcion {
+      font-size: 0.95em;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    /* Nuevos estilos para productos guardados */
+    .productos-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 25px;
+      margin-top: 25px;
+    }
+    
+    .producto-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-left: 6px solid #558b2f;
+      position: relative;
+      transition: transform 0.3s;
+    }
+    
+    .producto-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    }
+    
+    .producto-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .producto-nombre {
+      font-weight: bold;
+      color: #1b5e20;
+      font-size: 1.2em;
+      margin: 0;
+    }
+    
+    .producto-fecha {
+      font-size: 0.85em;
+      color: #757575;
+    }
+    
+    .producto-detalles {
+      margin-bottom: 20px;
+      font-size: 0.95em;
+    }
+    
+    .producto-detalles p {
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    
+    .producto-detalles strong {
+      color: #37474f;
+    }
+    
+    .producto-acciones {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    
+    .edit-btn {
+      background: #42a5f5;
+      padding: 8px 16px;
+      font-size: 0.95em;
+    }
+    
+    .edit-btn:hover {
+      background: #1976d2;
+    }
+    
+    .pdf-btn {
+      background: #ef5350;
+      padding: 8px 16px;
+      font-size: 0.95em;
+    }
+    
+    .pdf-btn:hover {
+      background: #d32f2f;
+    }
+    
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    
+    .section-title h2 {
+      margin-bottom: 0;
+    }
+    
+    .download-pdf {
+      background: #d32f2f;
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <div class="header">
+      <h1>Hospitecnica - Calculador Precios de venta</h1>
+      <p class="tagline">Importación y comercialización de productos médicos</p>
+    </div>
+
+    <div class="info-box">
+      <strong>Información importante:</strong> Esta calculadora está diseñada para importadores y comercializadores de productos médicos. Incluye todos los costos asociados a la importación, regulación y comercialización.
+    </div>
+
+    <div class="section">
+      <h2>Costos Directos del Producto</h2>
+      <p class="descripcion">Costo base del producto adquirido internacionalmente y convertido a pesos colombianos.</p>
+      <div class="card">
+        <div class="flex">
+          <div class="flex-col">
+            <label>Costo de compra internacional (USD)</label>
+            <input type="number" id="costoInternacional" placeholder="Costo internacional" min="0" step="0.01">
+            <p class="descripcion">Precio de compra del producto en dólares</p>
+          </div>
+          <div class="flex-col">
+            <label>Tasa de cambio (USD to COP)</label>
+            <input type="number" id="tasaCambio" placeholder="Tasa de cambio" min="0" step="1" value="3900">
+            <p class="descripcion">Tasa de cambio actual dólar a peso</p>
+          </div>
+          <div class="flex-col">
+            <label>Costo en COP</label>
+            <input type="text" id="costoCOP" placeholder="Se calculará automáticamente" readonly>
+            <p class="descripcion">Costo convertido a pesos colombianos</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Gastos de Importación y Logística</h2>
+      <p class="descripcion">Costos asociados al proceso de importación, transporte y nacionalización de los productos.</p>
+      <div class="card">
+        <div class="card-title">Agregar Costo de Importación</div>
+        <div class="flex">
+          <input type="text" id="nombreCostoImportacion" placeholder="Concepto (flete, aranceles, etc)">
+          <input type="number" id="montoCostoImportacion" placeholder="Monto (COP)" min="0" step="1000">
+          <button onclick="agregarCostoImportacion()">Agregar Costo</button>
+        </div>
+      </div>
+      
+      <table id="tablaCostosImportacion">
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th>Monto (COP)</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Gastos Operativos y de Comercialización</h2>
+      <p class="descripcion">Costos fijos de operación, personal, almacenamiento, trámites regulatorios y comercialización.</p>
+      <div class="card">
+        <div class="card-title">Agregar Gastos Operativos</div>
+        <div class="flex">
+          <input type="text" id="nombreCostoOperativo" placeholder="Concepto (almacenamiento, INVIMA, etc)">
+          <input type="number" id="montoCostoOperativo" placeholder="Monto (COP)" min="0" step="1000">
+          <button onclick="agregarCostoOperativo()">Agregar Costo</button>
+        </div>
+        
+        <div class="flex" style="margin-top: 15px;">
+          <div class="flex-col">
+            <label>Personal actual (personas)</label>
+            <input type="number" id="cantidadPersonal" placeholder="Número de personas" min="0" step="1" value="5">
+            <p class="descripcion">Número total de empleados en la empresa</p>
+          </div>
+          <div class="flex-col">
+            <label>Unidades vendidas al mes</label>
+            <input type="number" id="unidadesMensuales" placeholder="Unidades al mes" min="1" step="1" value="100">
+            <p class="descripcion">Cantidad estimada de unidades vendidas mensualmente</p>
+          </div>
+          <div class="flex-col">
+            <label>Costo mensual por persona (COP)</label>
+            <input type="number" id="costoPorPersona" placeholder="Costo por persona" min="0" step="100000" value="1500000">
+            <p class="descripcion">Costo promedio mensual por empleado (salario + prestaciones)</p>
+          </div>
+        </div>
+      </div>
+      
+      <table id="tablaCostosOperativos">
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th>Monto (COP)</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Configuración de Precios y Margen</h2>
+      <p class="descripcion">Defina el margen de utilidad deseado y los impuestos aplicables para calcular el precio final de venta.</p>
+      <div class="card">
+        <div class="flex">
+          <div class="flex-col">
+            <label>Margen de utilidad (%)</label>
+            <input type="number" id="margen" placeholder="Margen de utilidad (%)" min="0" step="0.1" value="35">
+            <p class="descripcion">Porcentaje de ganancia sobre el costo total</p>
+          </div>
+          <div class="flex-col">
+            <label>IVA (%)</label>
+            <input type="number" id="iva" placeholder="IVA (%)" min="0" step="0.1" value="19">
+            <p class="descripcion">Impuesto al Valor Agregado aplicable</p>
+          </div>
+          <div class="flex-col">
+            <label>Moneda de venta</label>
+            <select id="moneda">
+              <option value="COP" selected>COP - Pesos Colombianos</option>
+            </select>
+            <p class="descripcion">Moneda en la que se realizarán las ventas</p>
+          </div>
+          <div class="flex-col">
+            <label>Redondear precio a:</label>
+            <select id="redondeo">
+              <option value="1">Sin redondeo</option>
+              <option value="100">100 COP</option>
+              <option value="500">500 COP</option>
+              <option value="1000" selected>1000 COP</option>
+            </select>
+            <p class="descripcion">Ajuste para precios psicológicamente atractivos</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Resultados del Cálculo</h2>
+      <button onclick="calcular()">Calcular Precio de Venta</button>
+    </div>
+
+    <div class="result" id="resultado">
+      <p style="text-align: center; color: #666;">Realice el cálculo para ver los resultados</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <h2>Gestión de Productos y Exportación</h2>
+        <button onclick="descargarPDFDirecto()" class="download-pdf">Descargar PDF</button>
+      </div>
+      <p class="descripcion">Guarde los cálculos realizados para futuras referencias o exporte la información para su análisis.</p>
+      <div class="card">
+        <div class="flex">
+          <input type="text" id="nombreProducto" placeholder="Nombre del Producto">
+          <button onclick="guardarProducto()">Guardar Producto</button>
+          <button onclick="mostrarModalExportacion()" class="hospitecnica-btn">Exportar Cálculo</button>
+          <button onclick="exportarProductos()">Exportar JSON</button>
+        </div>
+      </div>
+      <div id="productosContainer" class="productos-container"></div>
+    </div>
+  </div>
+
+  <!-- Modal para exportación -->
+  <div id="modalExportacion" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="cerrarModal()">&times;</span>
+      <h2>Resumen para Exportación - Hospitecnica</h2>
+      <div id="resumenExportacion"></div>
+      <div class="export-buttons">
+        <button onclick="exportarPDF()" class="hospitecnica-btn">Exportar a PDF</button>
+        <button onclick="exportarExcel()" class="hospitecnica-btn">Exportar a Excel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    let costosImportacion = [];
+    let costosOperativos = [];
+    let productos = JSON.parse(localStorage.getItem("productos")) || [];
+    let resultadoCalculo = null;
+
+    // Calcular costo en COP en tiempo real
+    document.getElementById("costoInternacional").addEventListener("input", calcularCostoCOP);
+    document.getElementById("tasaCambio").addEventListener("input", calcularCostoCOP);
+
+    function calcularCostoCOP() {
+      const costoInternacional = parseFloat(document.getElementById("costoInternacional").value) || 0;
+      const tasaCambio = parseFloat(document.getElementById("tasaCambio").value) || 0;
+      
+      const costoCOP = costoInternacional * tasaCambio;
+      document.getElementById("costoCOP").value = costoCOP.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    // Renderizar costos de importación
+    function renderCostosImportacion() {
+      const tbody = document.querySelector("#tablaCostosImportacion tbody");
+      tbody.innerHTML = "";
+      costosImportacion.forEach((costo, i) => {
+        let fila = `<tr>
+          <td>${costo.nombre}</td>
+          <td>$${costo.monto.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</td>
+          <td><button class="delete-btn" onclick="eliminarCostoImportacion(${i})">Eliminar</button></td>
+        </tr>`;
+        tbody.innerHTML += fila;
+      });
+    }
+
+    // Agregar costo de importación
+    function agregarCostoImportacion() {
+      const nombre = document.getElementById("nombreCostoImportacion").value;
+      const monto = parseFloat(document.getElementById("montoCostoImportacion").value);
+      
+      if(nombre && monto) {
+        costosImportacion.push({nombre, monto});
+        renderCostosImportacion();
+        
+        // Limpiar campos
+        document.getElementById("nombreCostoImportacion").value = "";
+        document.getElementById("montoCostoImportacion").value = "";
+      } else {
+        alert("Por favor, complete todos los campos del costo de importación");
+      }
+    }
+
+    // Eliminar costo de importación
+    function eliminarCostoImportacion(i) {
+      costosImportacion.splice(i,1);
+      renderCostosImportacion();
+    }
+
+    // Renderizar costos operativos
+    function renderCostosOperativos() {
+      const tbody = document.querySelector("#tablaCostosOperativos tbody");
+      tbody.innerHTML = "";
+      costosOperativos.forEach((costo, i) => {
+        let fila = `<tr>
+          <td>${costo.nombre}</td>
+          <td>$${costo.monto.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</td>
+          <td><button class="delete-btn" onclick="eliminarCostoOperativo(${i})">Eliminar</button></td>
+        </tr>`;
+        tbody.innerHTML += fila;
+      });
+    }
+
+    // Agregar costo operativo
+    function agregarCostoOperativo() {
+      const nombre = document.getElementById("nombreCostoOperativo").value;
+      const monto = parseFloat(document.getElementById("montoCostoOperativo").value);
+      
+      if(nombre && monto) {
+        costosOperativos.push({nombre, monto});
+        renderCostosOperativos();
+        
+        // Limpiar campos
+        document.getElementById("nombreCostoOperativo").value = "";
+        document.getElementById("montoCostoOperativo").value = "";
+      } else {
+        alert("Por favor, complete todos los campos del costo operativo");
+      }
+    }
+
+    // Eliminar costo operativo
+    function eliminarCostoOperativo(i) {
+      costosOperativos.splice(i,1);
+      renderCostosOperativos();
+    }
+
+    // Calcular precio final
+    function calcular() {
+      const costoInternacional = parseFloat(document.getElementById("costoInternacional").value) || 0;
+      const tasaCambio = parseFloat(document.getElementById("tasaCambio").value) || 0;
+      const unidadesMensuales = parseFloat(document.getElementById("unidadesMensuales").value) || 1;
+      const cantidadPersonal = parseFloat(document.getElementById("cantidadPersonal").value) || 0;
+      const costoPorPersona = parseFloat(document.getElementById("costoPorPersona").value) || 0;
+      const margen = parseFloat(document.getElementById("margen").value) || 0;
+      const iva = parseFloat(document.getElementById("iva").value) || 0;
+      const redondeo = parseInt(document.getElementById("redondeo").value);
+      const moneda = document.getElementById("moneda").value;
+
+      // Calcular costos
+      let costoProducto = costoInternacional * tasaCambio;
+      
+      let costosImportacionTotales = costosImportacion.reduce((acc, costo) => acc + costo.monto, 0);
+      let costoImportacionUnitario = costosImportacionTotales / unidadesMensuales;
+      
+      // Calcular costos de personal
+      let costoPersonalTotal = cantidadPersonal * costoPorPersona;
+      let costoPersonalUnitario = costoPersonalTotal / unidadesMensuales;
+      
+      let costosOperativosTotales = costosOperativos.reduce((acc, costo) => acc + costo.monto, 0);
+      let costoOperativoUnitario = costosOperativosTotales / unidadesMensuales;
+
+      let costoTotal = costoProducto + costoImportacionUnitario + costoPersonalUnitario + costoOperativoUnitario;
+
+      let precioAntesIVA = costoTotal * (1 + margen/100);
+      let ivaValor = precioAntesIVA * (iva/100);
+      let precioFinal = precioAntesIVA + ivaValor;
+
+      if(redondeo > 1) {
+        precioFinal = Math.ceil(precioFinal/redondeo)*redondeo;
+      }
+
+      // Guardar resultado para exportación
+      resultadoCalculo = {
+        costoProducto,
+        costosImportacionTotales,
+        costoImportacionUnitario,
+        costoPersonalTotal,
+        costoPersonalUnitario,
+        costosOperativosTotales,
+        costoOperativoUnitario,
+        costoTotal,
+        precioAntesIVA,
+        ivaValor,
+        precioFinal,
+        moneda,
+        margen,
+        iva,
+        unidadesMensuales,
+        cantidadPersonal,
+        costoPorPersona
+      };
+
+      // Formatear números con separadores de miles
+      const formatNumber = num => num.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      
+      // Mostrar resultados detallados
+      document.getElementById("resultado").innerHTML = `
+        <h3>Desglose de Costos y Precio Final</h3>
+        <table class="cost-breakdown">
+          <tr>
+            <td>Costo del producto:</td>
+            <td>$${formatNumber(costoProducto)}</td>
+          </tr>
+          <tr>
+            <td>Costos de importación (Unitario):</td>
+            <td>$${formatNumber(costoImportacionUnitario)}</td>
+          </tr>
+          <tr>
+            <td>Costos de personal (Unitario):</td>
+            <td>$${formatNumber(costoPersonalUnitario)}</td>
+          </tr>
+          <tr>
+            <td>Costos operativos (Unitario):</td>
+            <td>$${formatNumber(costoOperativoUnitario)}</td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>Costo Total por Unidad:</strong></td>
+            <td><strong>$${formatNumber(costoTotal)}</strong></td>
+          </tr>
+          <tr>
+            <td>Precio Antes de IVA (con ${margen}% de margen):</td>
+            <td>$${formatNumber(precioAntesIVA)}</td>
+          </tr>
+          <tr>
+            <td>IVA (${iva}%):</td>
+            <td>$${formatNumber(ivaValor)}</td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>Precio Final Sugerido:</strong></td>
+            <td><strong>$${formatNumber(precioFinal)}</strong></td>
+          </tr>
+        </table>
+      `;
+    }
+
+    // Guardar producto
+    function guardarProducto() {
+      const nombreProducto = document.getElementById("nombreProducto").value;
+      if(!nombreProducto) return alert("Ingresa un nombre para el producto");
+      
+      const costoInternacional = parseFloat(document.getElementById("costoInternacional").value) || 0;
+      const tasaCambio = parseFloat(document.getElementById("tasaCambio").value) || 0;
+      const unidadesMensuales = parseFloat(document.getElementById("unidadesMensuales").value) || 1;
+      const cantidadPersonal = parseFloat(document.getElementById("cantidadPersonal").value) || 0;
+      const costoPorPersona = parseFloat(document.getElementById("costoPorPersona").value) || 0;
+      const margen = parseFloat(document.getElementById("margen").value) || 0;
+      const iva = parseFloat(document.getElementById("iva").value) || 0;
+      
+      productos.push({
+        nombre: nombreProducto, 
+        costosImportacion: [...costosImportacion],
+        costosOperativos: [...costosOperativos],
+        costoInternacional,
+        tasaCambio,
+        unidadesMensuales,
+        cantidadPersonal,
+        costoPorPersona,
+        margen,
+        iva,
+        fecha: new Date().toLocaleString()
+      });
+      
+      localStorage.setItem("productos", JSON.stringify(productos));
+      listarProductos();
+      alert("Producto guardado!");
+    }
+
+    // Listar productos en tarjetas
+    function listarProductos() {
+      const container = document.getElementById("productosContainer");
+      container.innerHTML = "";
+      
+      productos.forEach((p, i) => {
+        const productoCard = document.createElement("div");
+        productoCard.className = "producto-card";
+        
+        // Calcular precio para mostrar en la tarjeta
+        let costoProducto = p.costoInternacional * p.tasaCambio;
+        let costosImportacionTotales = p.costosImportacion.reduce((acc, costo) => acc + costo.monto, 0);
+        let costoImportacionUnitario = costosImportacionTotales / p.unidadesMensuales;
+        let costoPersonalTotal = p.cantidadPersonal * p.costoPorPersona;
+        let costoPersonalUnitario = costoPersonalTotal / p.unidadesMensuales;
+        let costosOperativosTotales = p.costosOperativos.reduce((acc, costo) => acc + costo.monto, 0);
+        let costoOperativoUnitario = costosOperativosTotales / p.unidadesMensuales;
+        let costoTotal = costoProducto + costoImportacionUnitario + costoPersonalUnitario + costoOperativoUnitario;
+        let precioAntesIVA = costoTotal * (1 + p.margen/100);
+        let ivaValor = precioAntesIVA * (p.iva/100);
+        let precioFinal = precioAntesIVA + ivaValor;
+        
+        productoCard.innerHTML = `
+          <div class="producto-header">
+            <h3 class="producto-nombre">${p.nombre}</h3>
+            <span class="producto-fecha">${p.fecha}</span>
+          </div>
+          <div class="producto-detalles">
+            <p><strong>Costo:</strong> $${costoProducto.toFixed(2)}</p>
+            <p><strong>Margen:</strong> ${p.margen}%</p>
+            <p><strong>IVA:</strong> ${p.iva}%</p>
+            <p><strong>Precio Final:</strong> $${precioFinal.toFixed(2)}</p>
+          </div>
+          <div class="producto-acciones">
+            <button class="edit-btn" onclick="cargarProducto(${i})">Editar</button>
+            <button class="delete-btn" onclick="eliminarProducto(${i})">Eliminar</button>
+            <button class="pdf-btn" onclick="generarPDFProducto(${i})">PDF</button>
+          </div>
+        `;
+        
+        container.appendChild(productoCard);
+      });
+    }
+
+    // Cargar producto
+    function cargarProducto(i) {
+      const producto = productos[i];
+      
+      // Limpiar arrays actuales
+      costosImportacion = [...producto.costosImportacion];
+      costosOperativos = [...producto.costosOperativos];
+      
+      // Actualizar campos
+      document.getElementById("nombreProducto").value = producto.nombre;
+      document.getElementById("costoInternacional").value = producto.costoInternacional;
+      document.getElementById("tasaCambio").value = producto.tasaCambio;
+      document.getElementById("unidadesMensuales").value = producto.unidadesMensuales;
+      document.getElementById("cantidadPersonal").value = producto.cantidadPersonal;
+      document.getElementById("costoPorPersona").value = producto.costoPorPersona;
+      document.getElementById("margen").value = producto.margen;
+      document.getElementById("iva").value = producto.iva;
+      
+      // Renderizar tablas
+      renderCostosImportacion();
+      renderCostosOperativos();
+      calcularCostoCOP();
+      
+      alert(`Producto "${producto.nombre}" cargado correctamente`);
+    }
+
+    // Eliminar producto
+    function eliminarProducto(i) {
+      if(confirm("¿Estás seguro de que quieres eliminar este producto?")) {
+        productos.splice(i,1);
+        localStorage.setItem("productos", JSON.stringify(productos));
+        listarProductos();
+      }
+    }
+
+    // Exportar productos a JSON
+    function exportarProductos() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(productos,null,2));
+      const dlAnchor = document.createElement("a");
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", "productos_hospitecnica.json");
+      dlAnchor.click();
+    }
+
+    // Mostrar modal de exportación
+    function mostrarModalExportacion() {
+      if (!resultadoCalculo) {
+        alert("Primero debes calcular el precio para poder exportar");
+        return;
+      }
+      
+      const modal = document.getElementById("modalExportacion");
+      const resumen = document.getElementById("resumenExportacion");
+      
+      const formatNumber = num => num.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      
+      let html = `
+        <h3>Resumen del Cálculo - Hospitecnica</h3>
+        <table class="cost-breakdown">
+          <tr>
+            <td>Costo del producto:</td>
+            <td>$${formatNumber(resultadoCalculo.costoProducto)}</td>
+          </tr>
+          <tr>
+            <td>Costos de importación (Unitario):</td>
+            <td>$${formatNumber(resultadoCalculo.costoImportacionUnitario)}</td>
+          </tr>
+          <tr>
+            <td>Costos de personal (Unitario):</td>
+            <td>$${formatNumber(resultadoCalculo.costoPersonalUnitario)}</td>
+          </tr>
+          <tr>
+            <td>Costos operativos (Unitario):</td>
+            <td>$${formatNumber(resultadoCalculo.costoOperativoUnitario)}</td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>Costo Total por Unidad:</strong></td>
+            <td><strong>$${formatNumber(resultadoCalculo.costoTotal)}</strong></td>
+          </tr>
+          <tr>
+            <td>Precio Antes de IVA (con ${resultadoCalculo.margen}% de margen):</td>
+            <td>$${formatNumber(resultadoCalculo.precioAntesIVA)}</td>
+          </tr>
+          <tr>
+            <td>IVA (${resultadoCalculo.iva}%):</td>
+            <td>$${formatNumber(resultadoCalculo.ivaValor)}</td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>Precio Final Sugerido:</strong></td>
+            <td><strong>$${formatNumber(resultadoCalculo.precioFinal)}</strong></td>
+          </tr>
+        </table>
+        
+        <h3>Detalles de Costos de Importación</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Monto</th>
+            </tr>
+          </thead>
+          <tbody>`;
+      
+      costosImportacion.forEach(costo => {
+        html += `<tr>
+          <td>${costo.nombre}</td>
+          <td>$${formatNumber(costo.monto)}</td>
+        </tr>`;
+      });
+      
+      html += `</tbody></table>
+        
+        <h3>Detalles de Costos Operativos</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Monto</th>
+            </tr>
+          </thead>
+          <tbody>`;
+      
+      costosOperativos.forEach(costo => {
+        html += `<tr>
+          <td>${costo.nombre}</td>
+          <td>$${formatNumber(costo.monto)}</td>
+        </tr>`;
+      });
+      
+      html += `</tbody></table>`;
+      
+      resumen.innerHTML = html;
+      modal.style.display = "block";
+    }
+
+    // Cerrar modal
+    function cerrarModal() {
+      document.getElementById("modalExportacion").style.display = "none";
+    }
+
+    // Exportar a PDF
+    function exportarPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      
+      // Título
+      doc.setFontSize(20);
+      doc.setTextColor(21, 101, 192);
+      doc.text("Hospitecnica - Cálculo de Precio", 105, 15, { align: "center" });
+      doc.setFontSize(12);
+      doc.setTextColor(0, 0, 0);
+      doc.text(`Fecha: ${new Date().toLocaleString()}`, 105, 22, { align: "center" });
+      
+      let y = 30;
+      
+      // Resumen de costos
+      doc.setFontSize(16);
+      doc.text("Resumen de Costos", 14, y);
+      y += 10;
+      
+      doc.setFontSize(12);
+      doc.text(`Costo del producto: $${resultadoCalculo.costoProducto.toFixed(2)}`, 20, y);
+      y += 7;
+      doc.text(`Costos de importación (Unitario): $${resultadoCalculo.costoImportacionUnitario.toFixed(2)}`, 20, y);
+      y += 7;
+      doc.text(`Costos de personal (Unitario): $${resultadoCalculo.costoPersonalUnitario.toFixed(2)}`, 20, y);
+      y += 7;
+      doc.text(`Costos operativos (Unitario): $${resultadoCalculo.costoOperativoUnitario.toFixed(2)}`, 20, y);
+      y += 7;
+      doc.setFont(undefined, 'bold');
+      doc.text(`Costo Total por Unidad: $${resultadoCalculo.costoTotal.toFixed(2)}`, 20, y);
+      y += 7;
+      doc.setFont(undefined, 'normal');
+      doc.text(`Precio Antes de IVA (con ${resultadoCalculo.margen}% de margen): $${resultadoCalculo.precioAntesIVA.toFixed(2)}`, 20, y);
+      y += 7;
+      doc.text(`IVA (${resultadoCalculo.iva}%): $${resultadoCalculo.ivaValor.toFixed(2)}`, 20, y);
+      y += 7;
+      doc.setFont(undefined, 'bold');
+      doc.text(`Precio Final Sugerido: $${resultadoCalculo.precioFinal.toFixed(2)}`, 20, y);
+      y += 15;
+      
+      // Detalles de costos de importación
+      if (costosImportacion.length > 0) {
+        doc.setFontSize(16);
+        doc.text("Detalles de Costos de Importación", 14, y);
+        y += 10;
+        
+        doc.setFontSize(10);
+        doc.text("Concepto", 20, y);
+        doc.text("Monto", 140, y);
+        y += 7;
+        
+        doc.line(20, y, 190, y);
+        y += 5;
+        
+        costosImportacion.forEach(costo => {
+          if (y > 270) {
+            doc.addPage();
+            y = 20;
+          }
+          
+          doc.text(costo.nombre, 20, y);
+          doc.text(`$${costo.monto.toFixed(2)}`, 140, y);
+          y += 7;
+        });
+        y += 5;
+      }
+      
+      // Detalles de costos operativos
+      if (costosOperativos.length > 0) {
+        if (y > 250) {
+          doc.addPage();
+          y = 20;
+        }
+        
+        doc.setFontSize(16);
+        doc.text("Detalles de Costos Operativos", 14, y);
+        y += 10;
+        
+        doc.setFontSize(10);
+        doc.text("Concepto", 20, y);
+        doc.text("Monto", 140, y);
+        y += 7;
+        
+        doc.line(20, y, 190, y);
+        y += 5;
+        
+        costosOperativos.forEach(costo => {
+          if (y > 270) {
+            doc.addPage();
+            y = 20;
+          }
+          
+          doc.text(costo.nombre, 20, y);
+          doc.text(`$${costo.monto.toFixed(2)}`, 140, y);
+          y += 7;
+        });
+      }
+      
+      doc.save("hospitecnica_calculo_precio.pdf");
+      cerrarModal();
+    }
+
+    // Función para descargar PDF directamente (sin modal)
+    function descargarPDFDirecto() {
+      if (!resultadoCalculo) {
+        alert("Primero debes calcular el precio para poder exportar");
+        return;
+      }
+      exportarPDF();
+    }
+
+    // Generar PDF para un producto específico
+    function generarPDFProducto(i) {
+      const producto = productos[i];
+      
+      // Calcular valores para el producto
+      let costoProducto = producto.costoInternacional * producto.tasaCambio;
+      let costosImportacionTotales = producto.costosImportacion.reduce((acc, costo) => acc + costo.monto, 0);
+      let costoImportacionUnitario = costosImportacionTotales / producto.unidadesMensuales;
+      let costoPersonalTotal = producto.cantidadPersonal * producto.costoPorPersona;
+      let costoPersonalUnitario = costoPersonalTotal / producto.unidadesMensuales;
+      let costosOperativosTotales = producto.costosOperativos.reduce((acc, costo) => acc + costo.monto, 0);
+      let costoOperativoUnitario = costosOperativosTotales / producto.unidadesMensuales;
+      let costoTotal = costoProducto + costoImportacionUnitario + costoPersonalUnitario + costoOperativoUnitario;
+      let precioAntesIVA = costoTotal * (1 + producto.margen/100);
+      let ivaValor = precioAntesIVA * (producto.iva/100);
+      let precioFinal = precioAntesIVA + ivaValor;
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      
+      // Título
+      doc.setFontSize(20);
+      doc.setTextColor(21, 101, 192);
+      doc.text(`Hospitecnica - ${producto.nombre}`, 105, 15, { align: "center" });
+      doc.setFontSize(12);
+      doc.setTextColor(0, 0, 0);
+      doc.text(`Fecha de creación: ${producto.fecha}`, 105, 22, { align: "center" });
+      
+      let y = 30;
+      
+      // Resumen de costos
+      doc.setFontSize(16);
+      doc.text("Resumen de Costos", 14, y);
+      y += 10;
+      
+      doc.setFontSize(12);
+      doc.text(`Costo del producto: $${costoProducto.toFixed(2)}`, 20, y);
+      y += 7;
+      doc.text(`Costos de importación (Unitario): $${costoImportacionUnitario.toFixed(2)}`, 20, y);
+      y += 7;
+      doc.text(`Costos de personal (Unitario): $${costoPersonalUnitario.toFixed(2)}`, 20, y);
+      y += 7;
+      doc.text(`Costos operativos (Unitario): $${costoOperativoUnitario.toFixed(2)}`, 20, y);
+      y += 7;
+      doc.setFont(undefined, 'bold');
+      doc.text(`Costo Total por Unidad: $${costoTotal.toFixed(2)}`, 20, y);
+      y += 7;
+      doc.setFont(undefined, 'normal');
+      doc.text(`Precio Antes de IVA (con ${producto.margen}% de margen): $${precioAntesIVA.toFixed(2)}`, 20, y);
+      y += 7;
+      doc.text(`IVA (${producto.iva}%): $${ivaValor.toFixed(2)}`, 20, y);
+      y += 7;
+      doc.setFont(undefined, 'bold');
+      doc.text(`Precio Final Sugerido: $${precioFinal.toFixed(2)}`, 20, y);
+      y += 15;
+      
+      // Detalles de costos de importación
+      if (producto.costosImportacion.length > 0) {
+        doc.setFontSize(16);
+        doc.text("Detalles de Costos de Importación", 14, y);
+        y += 10;
+        
+        doc.setFontSize(10);
+        doc.text("Concepto", 20, y);
+        doc.text("Monto", 140, y);
+        y += 7;
+        
+        doc.line(20, y, 190, y);
+        y += 5;
+        
+        producto.costosImportacion.forEach(costo => {
+          if (y > 270) {
+            doc.addPage();
+            y = 20;
+          }
+          
+          doc.text(costo.nombre, 20, y);
+          doc.text(`$${costo.monto.toFixed(2)}`, 140, y);
+          y += 7;
+        });
+        y += 5;
+      }
+      
+      // Detalles de costos operativos
+      if (producto.costosOperativos.length > 0) {
+        if (y > 250) {
+          doc.addPage();
+          y = 20;
+        }
+        
+        doc.setFontSize(16);
+        doc.text("Detalles de Costos Operativos", 14, y);
+        y += 10;
+        
+        doc.setFontSize(10);
+        doc.text("Concepto", 20, y);
+        doc.text("Monto", 140, y);
+        y += 7;
+        
+        doc.line(20, y, 190, y);
+        y += 5;
+        
+        producto.costosOperativos.forEach(costo => {
+          if (y > 270) {
+            doc.addPage();
+            y = 20;
+          }
+          
+          doc.text(costo.nombre, 20, y);
+          doc.text(`$${costo.monto.toFixed(2)}`, 140, y);
+          y += 7;
+        });
+      }
+      
+      doc.save(`hospitecnica_${producto.nombre.replace(/\s+/g, '_')}.pdf`);
+    }
+
+    // Exportar a Excel
+    function exportarExcel() {
+      // Crear libro de trabajo
+      const wb = XLSX.utils.book_new();
+      
+      // Hoja de resumen
+      const resumenData = [
+        ["Hospitecnica - Cálculo de Precio"],
+        [""],
+        ["Fecha:", new Date().toLocaleString()],
+        [""],
+        ["RESUMEN DE COSTOS"],
+        ["Costo del producto:", `$${resultadoCalculo.costoProducto.toFixed(2)}`],
+        ["Costos de importación (Unitario):", `$${resultadoCalculo.costoImportacionUnitario.toFixed(2)}`],
+        ["Costos de personal (Unitario):", `$${resultadoCalculo.costoPersonalUnitario.toFixed(2)}`],
+        ["Costos operativos (Unitario):", `$${resultadoCalculo.costoOperativoUnitario.toFixed(2)}`],
+        ["Costo Total por Unidad:", `$${resultadoCalculo.costoTotal.toFixed(2)}`],
+        [`Precio Antes de IVA (con ${resultadoCalculo.margen}% de margen):`, `$${resultadoCalculo.precioAntesIVA.toFixed(2)}`],
+        [`IVA (${resultadoCalculo.iva}%):`, `$${resultadoCalculo.ivaValor.toFixed(2)}`],
+        ["Precio Final Sugerido:", `$${resultadoCalculo.precioFinal.toFixed(2)}`],
+        [""],
+        ["DETALLES DE COSTOS DE IMPORTACIÓN"]
+      ];
+      
+      const wsResumen = XLSX.utils.aoa_to_sheet(resumenData);
+      XLSX.utils.book_append_sheet(wb, wsResumen, "Resumen");
+      
+      // Hoja de costos de importación
+      if (costosImportacion.length > 0) {
+        const importacionData = [
+          ["Concepto", "Monto"]
+        ];
+        
+        costosImportacion.forEach(costo => {
+          importacionData.push([
+            costo.nombre,
+            costo.monto
+          ]);
+        });
+        
+        const wsImportacion = XLSX.utils.aoa_to_sheet(importacionData);
+        XLSX.utils.book_append_sheet(wb, wsImportacion, "Costos Importación");
+      }
+      
+      // Hoja de costos operativos
+      if (costosOperativos.length > 0) {
+        const operativosData = [
+          ["Concepto", "Monto"]
+        ];
+        
+        costosOperativos.forEach(costo => {
+          operativosData.push([
+            costo.nombre,
+            costo.monto
+          ]);
+        });
+        
+        const wsOperativos = XLSX.utils.aoa_to_sheet(operativosData);
+        XLSX.utils.book_append_sheet(wb, wsOperativos, "Costos Operativos");
+      }
+      
+      // Guardar archivo
+      XLSX.writeFile(wb, "hospitecnica_calculo_precio.xlsx");
+      cerrarModal();
+    }
+
+    // Inicializar
+    listarProductos();
+    
+    // Cerrar modal al hacer clic fuera de él
+    window.onclick = function(event) {
+      const modal = document.getElementById("modalExportacion");
+      if (event.target == modal) {
+        cerrarModal();
+      }
+    }
+  </script>
+</body>
+</html>
